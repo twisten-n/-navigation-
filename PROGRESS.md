@@ -12,11 +12,13 @@
   - 任务三：`docs/task3_result.json`（route_completed=true，4 路点均 success，总耗时 19.679 s；第 4 点误差 0.1607 m 略超 0.15，已如实记录）
 - `README.md` 已填入真实配置摘录、运行命令、运行记录、停发清单与依据。
 - `HANDOFF.md` 顶部已注明完成情况。
+- 已在 `navigation_task/` 内初始化独立 Git 仓库并完成本地提交：`74e88fe Complete navigation tasks: single goal, TF filter, waypoint mission`。
 
 ## 待办（后续可继续）
 
 - 录屏（任务一、停发 TF 后重跑、任务三）。
-- 按课程要求建 Git 仓库并推送、答辩。
+- 将本地 Git 仓库推送到课程/个人远程仓库（需提供远程地址和凭据/镜像通道）。
+- 答辩。
 - 如需重新运行：
   ```bash
   source /opt/ros/humble/setup.bash
