@@ -1,0 +1,14 @@
+digraph G {
+"base_footprint" -> "chassis"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"odom" -> "base_footprint"[label=" Broadcaster: default_authority\nAverage rate: 2.0\nBuffer length: 1.0\nMost recent transform: 30.5\nOldest transform: 29.5\n"];
+"chassis" -> "front_mid360"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"gimbal_yaw_odom" -> "gimbal_pitch_odom"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"chassis" -> "gimbal_yaw_odom"[label=" Broadcaster: default_authority\nAverage rate: 20.8\nBuffer length: 1.25\nMost recent transform: 30.764\nOldest transform: 29.514\n"];
+"gimbal_yaw" -> "gimbal_yaw_fake"[label=" Broadcaster: default_authority\nAverage rate: 172.601\nBuffer length: 1.292\nMost recent transform: 30.769\nOldest transform: 29.477\n"];
+"gimbal_pitch_odom" -> "gimbal_yaw"[label=" Broadcaster: default_authority\nAverage rate: 20.8\nBuffer length: 1.25\nMost recent transform: 30.764\nOldest transform: 29.514\n"];
+"map" -> "odom"[label=" Broadcaster: default_authority\nAverage rate: 2.273\nBuffer length: 2.2\nMost recent transform: 30.6\nOldest transform: 28.4\n"];
+edge [style=invis];
+ subgraph cluster_legend { style=bold; color=black; label ="view_frames Result";
+"Recorded at time: 1797433896.3843884"[ shape=plaintext ] ;
+}->"map";
+}

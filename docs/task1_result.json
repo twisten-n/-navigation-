@@ -1,0 +1,34 @@
+{
+  "task": "task1_single_goal",
+  "namespace": "/red_standard_robot1",
+  "goal": {
+    "x": 2.0,
+    "y": 0.0,
+    "yaw": 0.0,
+    "frame_id": "map"
+  },
+  "robot_frame": "gimbal_yaw_fake",
+  "acceptance": {
+    "xy_tolerance_m": 0.15,
+    "yaw_tolerance_rad": 6.28
+  },
+  "single_goal_timeout_sec": 120.0,
+  "start_pose": {
+    "x": -0.004272113582061705,
+    "y": -0.011449598919928597,
+    "yaw": 0.0010078030625858654
+  },
+  "action_result": "success",
+  "status_code": 4,
+  "elapsed_sec": 19.458,
+  "stop_pose": {
+    "x": 1.8695496308228705,
+    "y": 0.056704000568869296,
+    "yaw": 0.0021890408921832532
+  },
+  "position_error_m": 0.1422,
+  "yaw_error_rad": 0.0022,
+  "within_xy_tolerance": true,
+  "within_yaw_tolerance": true,
+  "accepted": true
+}

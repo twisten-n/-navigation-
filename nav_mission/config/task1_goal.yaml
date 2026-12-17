@@ -1,0 +1,12 @@
+# 任务一：单点导航。goal 在 map 坐标系下，空旷区域，与障碍物保持距离
+goal:
+  x: 2.0
+  y: 0.0
+  yaw: 0.0
+  frame_id: map
+timeouts:
+  single_goal_timeout_sec: 120.0
+  action_timeout_sec: 30.0
+acceptance:
+  xy_tolerance_m: 0.15
+  yaw_tolerance_rad: 6.28

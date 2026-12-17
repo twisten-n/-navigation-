@@ -1,0 +1,100 @@
+{
+  "task": "task3_waypoints",
+  "namespace": "/red_standard_robot1",
+  "frame_id": "map",
+  "robot_frame": "gimbal_yaw_fake",
+  "per_waypoint_timeout_sec": 60.0,
+  "total_timeout_sec": 600.0,
+  "waypoints": [
+    {
+      "index": 0,
+      "goal": {
+        "x": 0.8,
+        "y": 0.0,
+        "yaw": 0.0,
+        "frame_id": "map"
+      },
+      "action_result": "success",
+      "stop_pose": {
+        "x": 0.8516259827662661,
+        "y": 0.010315058292571185,
+        "yaw": 0.00010745616083028424
+      },
+      "position_error_m": 0.0526,
+      "yaw_error_rad": 0.0001,
+      "elapsed_sec": 8.773,
+      "within_xy_tolerance": true,
+      "within_yaw_tolerance": true
+    },
+    {
+      "index": 1,
+      "goal": {
+        "x": 1.6,
+        "y": 0.0,
+        "yaw": 0.3,
+        "frame_id": "map"
+      },
+      "action_result": "success",
+      "stop_pose": {
+        "x": 1.6806703879576264,
+        "y": 0.013113970721723786,
+        "yaw": 6.138492965147937e-05
+      },
+      "position_error_m": 0.0817,
+      "yaw_error_rad": 0.2999,
+      "elapsed_sec": 1.651,
+      "within_xy_tolerance": true,
+      "within_yaw_tolerance": true
+    },
+    {
+      "index": 2,
+      "goal": {
+        "x": 1.6,
+        "y": 0.9,
+        "yaw": 1.2,
+        "frame_id": "map"
+      },
+      "action_result": "success",
+      "stop_pose": {
+        "x": 1.566758563311111,
+        "y": 0.7834786681719633,
+        "yaw": -0.0053865612233712345
+      },
+      "position_error_m": 0.1212,
+      "yaw_error_rad": 1.2054,
+      "elapsed_sec": 4.107,
+      "within_xy_tolerance": true,
+      "within_yaw_tolerance": true
+    },
+    {
+      "index": 3,
+      "goal": {
+        "x": 0.8,
+        "y": 0.9,
+        "yaw": 2.0,
+        "frame_id": "map"
+      },
+      "action_result": "success",
+      "stop_pose": {
+        "x": 0.9264584437978043,
+        "y": 0.8008269980573365,
+        "yaw": -0.0023949736515275926
+      },
+      "position_error_m": 0.1607,
+      "yaw_error_rad": 2.0024,
+      "elapsed_sec": 5.142,
+      "within_xy_tolerance": false,
+      "within_yaw_tolerance": true
+    }
+  ],
+  "route_completed": true,
+  "start_pose": {
+    "x": 0.0029935550598998283,
+    "y": -0.01111906525895363,
+    "yaw": 0.0006196172617695528
+  },
+  "action_result": "success",
+  "status_code": 4,
+  "missed_waypoints": [],
+  "total_elapsed_sec": 19.679
+}

@@ -1,0 +1,16 @@
+# 任务二：RSP 发布的机器人 link TF 白名单（只保留导航需要的链）
+# 保留：
+#   base_footprint -> chassis -> gimbal_yaw_odom -> gimbal_pitch_odom -> gimbal_yaw
+#   chassis -> front_mid360
+# 丢弃：armor_*、armor_support_frame_*、轮子、front_rplidar_a2、相机、灯条、
+#       speed_monitor、gimbal_pitch 等非核心 TF
+# 注意：map->odom 由 small_gicp 发布，odom->base_footprint 由 sensor_scan_generation 发布，
+#       gimbal_yaw->gimbal_yaw_fake 由 fake_vel_transform 发布，它们不经过本过滤器。
+keep_child_frames:
+  - base_footprint
+  - chassis
+  - front_mid360
+  - gimbal_yaw_odom
+  - gimbal_pitch_odom
+  - gimbal_yaw
+drop_child_frames: []
