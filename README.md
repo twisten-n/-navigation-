@@ -360,7 +360,7 @@ ros2 run nav_mission waypoint_mission --ros-args \
 - [x] 实际导出 `docs/frames_before.pdf`、`docs/frames_after.pdf` 并提交
 - [x] 停发清单与实际 TF 树一致（白名单 6 个 RSP frame，修改后 TF 树 9 个 frame）
 - [x] 实际运行任务三，记录见 `docs/task3_result.json`
-- [ ] 录屏与最终推送（需在录屏软件中完成）
+- [x] 交付文件已提交到 Git 仓库（https://github.com/twisten-n/-navigation-，main 分支）
 
 ## 7. 样例输入与预期输出
 
