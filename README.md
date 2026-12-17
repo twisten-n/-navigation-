@@ -1,6 +1,6 @@
 # 仿真导航项目实践（SMBU pb2025）
 
-本仓库基于 SMBU 极熊战队开源仿真栈完成课程“项目实践（一）”的 navigation 任务。定位、全局规划、局部规划和底盘控制直接使用上游模块，只新增一个 `nav_mission` 功能包完成三项任务的调度、记录与 TF 过滤。
+本仓库基于 SMBU 北极熊战队开源仿真栈完成课程“项目实践（一）”的 navigation 任务。定位、全局规划、局部规划和底盘控制直接使用上游模块，只新增一个 `nav_mission` 功能包完成三项任务的调度、记录与 TF 过滤。
 
 ## 1. 环境与改动范围
 
@@ -361,3 +361,68 @@ ros2 run nav_mission waypoint_mission --ros-args \
 - [x] 停发清单与实际 TF 树一致（白名单 6 个 RSP frame，修改后 TF 树 9 个 frame）
 - [x] 实际运行任务三，记录见 `docs/task3_result.json`
 - [ ] 录屏与最终推送（需在录屏软件中完成）
+
+## 7. 样例输入与预期输出
+
+### 任务一
+
+- **样例输入**：`config/task1_goal.yaml`（等价于命令行参数）：
+
+```yaml
+goal:
+  x: 2.0
+  y: 0.0
+  yaw: 0.0
+  frame_id: map
+timeouts:
+  single_goal_timeout_sec: 120.0
+  action_timeout_sec: 30.0
+acceptance:
+  xy_tolerance_m: 0.15
+  yaw_tolerance_rad: 6.28
+```
+
+```bash
+ros2 run nav_mission single_goal --ros-args \
+  -p namespace:=/red_standard_robot1 \
+  -p use_sim_time:=true \
+  -p goal_x:=2.0 -p goal_y:=0.0 -p goal_yaw:=0.0 \
+  -p timeout_sec:=120.0 \
+  -p record_file:=$HOME/task1_result.json
+```
+
+- **预期输出**：生成 `task1_result.json`，关键字段如下（实际数值允许在一次运行内随底盘控制小幅波动，但需在容差内）：
+
+```json
+{
+  "goal": {"x": 2.0, "y": 0.0, "yaw": 0.0, "frame_id": "map"},
+  "action_result": "success",
+  "status_code": 4,
+  "position_error_m": "<= 0.15",
+  "yaw_error_rad": "<= 6.28",
+  "elapsed_sec": "<= 120",
+  "within_xy_tolerance": true,
+  "within_yaw_tolerance": true,
+  "accepted": true
+}
+```
+
+### 任务二
+
+- **样例输入**：任务一同一目标点 `(x=2.0, y=0.0, yaw=0.0, frame_id=map)`；TF 白名单 `config/tf_filter.yaml` 保留 `base_footprint`、`chassis`、`front_mid360`、`gimbal_yaw_odom`、`gimbal_pitch_odom`、`gimbal_yaw` 6 个 RSP frame。
+- **预期输出**：`docs/frames_before.pdf`（27 个 frame）与 `docs/frames_after.pdf`（9 个 frame）对比；`tf_filter` 持续输出 `kept/dropped` 统计；同一目标点重跑生成 `task1_result_after_tf.json`，`action_result=success` 且 `within_xy_tolerance=true`、`within_yaw_tolerance=true`。
+
+### 任务三
+
+- **样例输入**：`config/waypoints.yaml`：
+
+```yaml
+waypoints:
+  - {x: 0.8, y: 0.0, yaw: 0.0}
+  - {x: 1.6, y: 0.0, yaw: 0.3}
+  - {x: 1.6, y: 0.9, yaw: 1.2}
+  - {x: 0.8, y: 0.9, yaw: 2.0}
+```
+
+- **预期输出**：生成 `task3_result.json`，4 个路点按顺序出现，`action_result` 均为 `success`，`missed_waypoints: []`，`route_completed: true`，`total_elapsed_sec <= 600`；每个路点包含 `goal`、`stop_pose`、`position_error_m`、`yaw_error_rad`、`elapsed_sec`、`within_xy_tolerance`、`within_yaw_tolerance`。若某点失败/超时，应记录该点及后续点的失败/未到达状态，并停止机器人。
+
